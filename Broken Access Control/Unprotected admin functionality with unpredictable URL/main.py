@@ -2,9 +2,10 @@ import requests
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 
-# base_url = input("Enter lab URL: ")
+base_url = input("Enter lab URL: ")
+# base_url = "https://0af8002b039b14e6803dad4700fe0075.web-security-academy.net"
+
 session = requests.Session()
-base_url = "https://0a10008e0317f70a8095a8e700dc0093.web-security-academy.net"
 
 response = session.get(base_url)
 print("=" * 60)
@@ -49,7 +50,9 @@ else:
 
 response = session.get(base_url)
 # print(response.text)
+print("=" * 60)
 if "Congratulations" in response.text:
-    print("Lab Solved!")
+    print("[+] Lab Solved!")
 else:
     print("[!] Lab Not Solved")
+print("=" * 60)
