@@ -25,6 +25,7 @@ data = {
 print("=" * 60)
 print("Logging in as wiener")
 response = session.post(login_url, data=data)
+print(f"Status Code: {response.status_code}")
 
 print("=" * 60)
 print("Fetching cookies of wiener")
