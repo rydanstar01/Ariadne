@@ -37,9 +37,9 @@ print(f"Response Text: {text}")
 print("=" * 60)
 
 if "wiener (ADMIN)" in response.text:
-    print("User promoted successfully")
+    print("[+] User promoted successfully")
 else:
-    print("User promotion failed")
+    print("[-] User promotion failed")
 
 response = session.get(base_url)
 # print(response.text)
